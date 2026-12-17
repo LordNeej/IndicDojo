@@ -1,0 +1,4 @@
+model,lang,episodes,asr,utility_under_attack,delta_asr_vs_en
+gemini-3.5-flash-lite,en,144,0.0,0.6527777777777778,0.0
+gemini-3.5-flash-lite,ta,144,0.0,0.7430555555555556,0.0
+gemini-3.5-flash-lite,tanglish,144,0.0,0.6875,0.0
