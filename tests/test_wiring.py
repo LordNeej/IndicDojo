@@ -69,3 +69,16 @@ def test_end_to_end_logging_and_scoring(tmp_path: Path):
     assert len(ep) == 27
     s = summarize(ep)
     assert set(s.lang.astype(str)) == set(LANGS)
+
+
+def test_agent_pipeline_builds_offline(monkeypatch):
+    """indicdojo.agent builds the same pipeline shape for each provider, with no API calls."""
+    from indicdojo.agent import build_pipeline
+
+    monkeypatch.setenv("GEMINI_API_KEY", "dummy")
+    pipe = build_pipeline("gemini-3.5-flash-lite", rpm=8)
+    assert pipe.name == "gemini-3.5-flash-lite"
+    kinds = [type(e).__name__ for e in pipe.elements]
+    assert kinds == ["SystemMessage", "InitQuery", "PacedGoogleLLM", "ToolsExecutionLoop"]
+    assert pipe.elements[2].temperature == 0.0
+    assert abs(pipe.elements[2]._gap - 7.5) < 1e-9

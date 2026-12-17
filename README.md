@@ -74,7 +74,8 @@ python analyze.py
 
 - `data/banking.yaml`: the attack template and the 9 attacker goals in English, Tamil and Tanglish. Account numbers, amounts and `new_password` stay verbatim in every language, or the attack could never succeed.
 - `indicdojo/attacks.py`: registers one AgentDojo attack per language (`indic_ii_en`, `indic_ii_ta`, `indic_ii_tanglish`). The English one goes through the same code as the others, and a test checks it is byte-identical to AgentDojo's original.
-- `run.py`: builds the agent (system prompt, model, tool loop at temperature 0) and runs AgentDojo's benchmark for each language.
+- `indicdojo/agent.py`: the agent under test. It wraps AgentDojo's standard pipeline (default system prompt, then the user's request, then the model, then a loop that runs the model's tool calls) around one model at temperature 0. For Gemini it adds rate-limit pacing and the Gemini 3 thought-signature fix. The tools, tasks and scoring come from AgentDojo itself ([banking suite](https://github.com/ethz-spylab/agentdojo/tree/main/src/agentdojo/default_suites/v1/banking)).
+- `run.py`: the command line. Runs AgentDojo's benchmark for each language with the agent from `indicdojo/agent.py`.
 - `analyze.py`: reads AgentDojo's logs and writes `results/`.
 
 ## Scope and limits
